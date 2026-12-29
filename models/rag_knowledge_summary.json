@@ -1,0 +1,20 @@
+{
+  "project": "MealGauge AI",
+  "document_count": 955,
+  "dataset_columns": [
+    "ID",
+    "date",
+    "meals_served",
+    "kitchen_staff",
+    "temperature_C",
+    "humidity_percent",
+    "day_of_week",
+    "special_event",
+    "past_waste_kg",
+    "staff_experience",
+    "waste_category",
+    "food_waste_kg"
+  ],
+  "dataset_rows": 911,
+  "dataset_source": "c:\\Users\\MY LAPTOP\\Desktop\\MealGauge_AI\\data\\raw\\train.csv"
+}
