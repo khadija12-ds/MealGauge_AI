@@ -2,44 +2,71 @@
 # MealGauge AI
 ### Smart Food Waste and Demand Prediction System
 
-MealGauge AI is a machine learning-based project designed to analyze food consumption patterns and predict food waste. It combines data analysis, machine learning, and an AI-powered knowledge assistant to support better food management decisions.
+MealGauge AI is a machine learning-based project designed to analyze food consumption patterns and predict food waste. It combines data science, machine learning, data visualization, and a RAG-based knowledge assistant to support better food management decisions.
 
 ## Project Objectives
 
 - Analyze food consumption and waste patterns.
 - Predict food waste using machine learning.
 - Compare different regression models.
-- Explore important factors affecting food waste.
-- Provide an interactive dashboard for data visualization.
-- Answer project-related questions through an AI Knowledge Assistant.
+- Identify important factors affecting food waste.
+- Provide an interactive web dashboard for data visualization.
+- Provide a knowledge assistant for project-related questions.
 
 ## Key Features
 
-1. Dataset exploration and preprocessing.
+1. Dataset inspection and preprocessing.
 2. Exploratory Data Analysis (EDA).
 3. Feature engineering.
-4. Comparison of three machine learning models:
+4. Training and comparison of three machine learning models:
    - Decision Tree Regressor
    - K-Nearest Neighbors (KNN)
    - Linear Regression
 5. Model evaluation using MAE, RMSE, and R².
-6. Retrieval-Augmented Generation (RAG) based AI assistant.
-7. FastAPI backend.
-8. Interactive Streamlit dashboard.
-9. Data visualization and prediction interface.
+6. RAG-based knowledge retrieval using TF-IDF and Cosine Similarity.
+7. FastAPI backend for API services.
+8. React-based interactive dashboard.
+9. Food waste prediction interface.
+10. Interactive charts and data analytics.
+11. Frontend and backend deployment using Render.
 
 ## Technologies Used
 
+### Data Science and Machine Learning
 - Python
-- Pandas and NumPy
+- NumPy
+- Pandas
+- SciPy
 - Scikit-learn
-- Matplotlib and Seaborn
+- Joblib
+
+### Data Visualization
+- Matplotlib
+- Seaborn
 - Plotly
-- Streamlit
+- Recharts
+
+### Backend
 - FastAPI
-- Ollama
-- TF-IDF and Cosine Similarity
+- Uvicorn
+- REST API
+
+### Frontend
+- React
+- JavaScript
+- Vite
+- CSS
+- Lucide React
+
+### AI and Information Retrieval
+- Retrieval-Augmented Generation (RAG)
+- TF-IDF Vectorization
+- Cosine Similarity
+
+### Development and Deployment
 - Jupyter Notebook
+- Git and GitHub
+- Render
 
 ## Project Structure
 
@@ -47,22 +74,39 @@ MealGauge AI is a machine learning-based project designed to analyze food consum
 MealGauge_AI/
 │
 ├── backend/
+│   └── main.py
+│
 ├── data/
 │   ├── raw/
 │   └── processed/
+│
 ├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── main.jsx
+│   │   └── services.js
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── models/
+│
 ├── notebooks/
+│   ├── 01–07: Data Science and RAG Development
+│
 ├── rag/
+│
 ├── docs/
+│
+├── src/
+│
 ├── .gitignore
 ├── README.md
 └── requirements.txt
-└── start_mealgauge.bat
-
 ```
 
-## Installation
+## Installation and Setup
 
 ### 1. Clone the Repository
 
@@ -77,49 +121,44 @@ cd MealGauge_AI
 python -m pip install -r requirements.txt
 ```
 
-### 3. Install Ollama
-
-Download and install Ollama from:
-
-https://ollama.com/download
-
-### 4. Download the AI Model
+### 3. Install Frontend Dependencies
 
 ```bash
-ollama pull llama3.2:1b
+cd frontend
+npm install
 ```
 
-Make sure Ollama is running before starting the application.
-
-## Run the Application (method I)
+## Run the Application Locally
 
 ### 1. Start the FastAPI Backend
 
-Open the first terminal in the project directory:
+Open a terminal in the project root directory:
 
 ```bash
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-### 2. Start the Streamlit Dashboard
+Backend API documentation:
 
-Open a second terminal in the same project directory:
+http://127.0.0.1:8000/docs
+
+### 2. Start the React Frontend
+
+Open another terminal:
 
 ```bash
-python -m streamlit run frontend/app.py
+cd frontend
+npm run dev
 ```
 
-The dashboard will open in your browser.
-## Run the Application (method II)
-
- we can use file "start_mealguage.bat" which can automatically run this application when we run that file.
+Open the local URL displayed in the terminal.
 
 ## Machine Learning Models
 
-The project compares three regression algorithms:
+MealGauge AI compares three regression algorithms:
 
 - Decision Tree Regressor
-- KNN Regressor
+- K-Nearest Neighbors Regressor
 - Linear Regression
 
 The models are evaluated using:
@@ -128,9 +167,19 @@ The models are evaluated using:
 - Root Mean Squared Error (RMSE)
 - R-squared (R²)
 
+The saved machine learning model and processed data files are used by the backend for predictions and analytics.
+
 ## AI Knowledge Assistant
 
-MealGauge AI includes a Retrieval-Augmented Generation (RAG) based assistant. It retrieves relevant information and uses the locally running Ollama model to generate answers.
+MealGauge AI includes a Retrieval-Augmented Generation (RAG) based knowledge assistant.
+
+The retrieval system uses:
+
+- TF-IDF Vectorization
+- Cosine Similarity
+- Project-related documents and knowledge
+
+It retrieves relevant information from the project's knowledge base. Answer generation depends on the language-model service configured for the application.
 
 ## Dashboard Sections
 
@@ -142,13 +191,48 @@ MealGauge AI includes a Retrieval-Augmented Generation (RAG) based assistant. It
 - AI Knowledge Assistant
 - System & Project
 
+## Deployment
+
+The application is designed to be deployed using Render as two separate services.
+
+### Frontend Deployment
+
+- Service Type: Static Site
+- Root Directory: `frontend`
+- Build Command: `npm install && npm run build`
+- Publish Directory: `dist`
+- Environment Variable: `VITE_API_URL`
+
+The `VITE_API_URL` variable should contain the deployed FastAPI backend URL.
+
+### Backend Deployment
+
+- Service Type: Web Service
+- Root Directory: Project root
+- Build Command:
+
+```bash
+pip install -r requirements.txt
+```
+
+- Start Command:
+
+```bash
+uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+```
+
+The backend provides API services to the React frontend.
+## For running application
+
+When we run "start_mealgauge.bat" file, application run automatically because it contain two services those are discussed as above.
+
 ## Important Notes
 
-- The Ollama model is installed separately and is not included in requirements.txt.
-- The AI assistant requires Ollama and the selected model to be available locally.
-- The backend and dashboard must run in separate terminals.
-- Required project datasets and generated model files must be available in their expected folders.
-- last file is for start application, when we run that file application will open in browser also connect with backend.
+- Notebooks 01–07 contain the data science, model development, and RAG preparation work.
+- Saved datasets and model artifacts must be available in their expected directories.
+- The frontend and backend run as separate services.
+- The backend must provide the API endpoints required by the frontend.
+- The AI assistant requires a configured answer-generation service if generated responses are expected.
 
 ## Author
 
@@ -158,4 +242,4 @@ Data Science Student
 
 ## Project Status
 
-Developed as a Data Science project combining machine learning, data analytics, and AI integration.
+MealGauge AI is developed as a Data Science project combining machine learning, data analytics, RAG-based information retrieval, and full-stack web application development.
