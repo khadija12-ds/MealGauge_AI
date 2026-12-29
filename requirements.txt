@@ -1,34 +1,51 @@
 
-# Core data science
+# ==========================================
+# MealGauge AI
+# Smart Food Waste and Demand Prediction System
+# ==========================================
+
+# 1. Core Data Science and Data Processing
 numpy
 pandas
 scipy
 
-# Data visualization
+# 2. Data Visualization and Analytics
 matplotlib
 seaborn
 plotly
 
-# Machine Learning
+# 3. Machine Learning and Model Evaluation
 scikit-learn
 joblib
 
-# Jupyter Notebooks
+# 4. Jupyter Notebook Development
 jupyter
 ipykernel
 
-# Streamlit Dashboard
-streamlit
-
-# FastAPI Backend
+# 5. Backend Development and REST API
 fastapi
 uvicorn
-
-# API Communication
+pydantic
+python-multipart
 requests
 
-# Ollama AI Integration
-ollama
+# 6. RAG-Based AI Knowledge Assistant
+# TF-IDF Vectorization and Cosine Similarity
+# Implemented using scikit-learn
 
-# Excel file support
+# 7. Data File and Excel Support
 openpyxl
+
+# ==========================================
+# Frontend Technologies (Installed Separately)
+# React
+# React DOM
+# JavaScript
+# Vite
+# Recharts
+# Lucide React
+# ==========================================
+
+# Deployment Platform
+# Render
+# ==========================================
