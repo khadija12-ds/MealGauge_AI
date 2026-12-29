@@ -58,6 +58,8 @@ MealGauge_AI/
 ├── .gitignore
 ├── README.md
 └── requirements.txt
+└── start_mealgauge.bat
+
 ```
 
 ## Installation
@@ -89,7 +91,7 @@ ollama pull llama3.2:1b
 
 Make sure Ollama is running before starting the application.
 
-## Run the Application
+## Run the Application (method I)
 
 ### 1. Start the FastAPI Backend
 
@@ -108,6 +110,9 @@ python -m streamlit run frontend/app.py
 ```
 
 The dashboard will open in your browser.
+## Run the Application (method II)
+
+ we can use file "start_mealguage.bat" which can automatically run this application when we run that file.
 
 ## Machine Learning Models
 
@@ -143,6 +148,7 @@ MealGauge AI includes a Retrieval-Augmented Generation (RAG) based assistant. It
 - The AI assistant requires Ollama and the selected model to be available locally.
 - The backend and dashboard must run in separate terminals.
 - Required project datasets and generated model files must be available in their expected folders.
+- last file is for start application, when we run that file application will open in browser also connect with backend.
 
 ## Author
 
