@@ -1,10 +1,15 @@
 
-# Python cache
+
+# =====================================
+# MealGauge AI - Git Ignore
+# =====================================
+
+# Python Cache
 __pycache__/
 *.py[cod]
 *.pyo
 
-# Virtual environment
+# Virtual Environments
 venv/
 .venv/
 env/
@@ -12,24 +17,39 @@ env/
 # Jupyter Notebook
 .ipynb_checkpoints/
 
-# Environment variables and secrets
+# Environment Variables and Secrets
 .env
 .env.*
 !.env.example
 
-# Temporary files
+# Temporary and System Files
 *.log
 .DS_Store
 Thumbs.db
 
-# IDE settings
+# IDE Settings
 .vscode/
 
-# Python packaging
+# Python Packaging
 build/
 dist/
 *.egg-info/
 
-# Large local AI models
+# Frontend Dependencies
+node_modules/
+
+# Frontend Build Files
+frontend/dist/
+
+# Large Local AI Models
 *.gguf
 ollama_models/
+
+# Python Test and Cache Files
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# =====================================
+# End of MealGauge AI Git Ignore
+# =====================================
