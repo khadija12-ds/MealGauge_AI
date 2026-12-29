@@ -186,7 +186,7 @@ It retrieves relevant information from the project's knowledge base. Answer gene
 - Executive Overview
 - Dataset Explorer
 - Analytics Studio
-- Model Intelligence
+- Model Intelligence 
 - Prediction Studio
 - AI Knowledge Assistant
 - System & Project
