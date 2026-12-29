@@ -1,0 +1,34 @@
+
+# Core data science
+numpy
+pandas
+scipy
+
+# Data visualization
+matplotlib
+seaborn
+plotly
+
+# Machine Learning
+scikit-learn
+joblib
+
+# Jupyter Notebooks
+jupyter
+ipykernel
+
+# Streamlit Dashboard
+streamlit
+
+# FastAPI Backend
+fastapi
+uvicorn
+
+# API Communication
+requests
+
+# Ollama AI Integration
+ollama
+
+# Excel file support
+openpyxl
